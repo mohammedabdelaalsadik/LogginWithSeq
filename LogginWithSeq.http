@@ -1,0 +1,32 @@
+@LogginWithSeq_HostAddress = http://localhost:5019
+
+GET {{LogginWithSeq_HostAddress}}/api/products
+Accept: application/json
+
+###
+
+GET {{LogginWithSeq_HostAddress}}/api/products/1
+Accept: application/json
+
+###
+
+POST {{LogginWithSeq_HostAddress}}/api/products
+Content-Type: application/json
+Authorization: Bearer demo-token
+X-Correlation-ID: demo-correlation-001
+
+{
+  "name": "Monitor",
+  "description": "27 inch display",
+  "price": 299.99,
+  "stock": 10,
+  "password": "should-be-masked",
+  "accessToken": "should-be-masked"
+}
+
+###
+
+GET {{LogginWithSeq_HostAddress}}/api/products/error
+Accept: application/json
+
+###
